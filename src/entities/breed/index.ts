@@ -17,3 +17,4 @@ export type {
 } from "./api/breedRepository";
 
 export { getGroups } from "./api/groupRepository";
+export { default as BreedCard } from './ui/BreedCard.vue'
