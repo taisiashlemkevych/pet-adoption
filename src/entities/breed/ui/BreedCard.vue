@@ -9,6 +9,23 @@ defineProps<{
 
 <template>
   <Card class="breed-card">
+    <template #header>
+      <div class="breed-card__image-wrapper">
+        <img
+          v-if="breed.images?.[0]?.url"
+          :src="breed.images[0].url"
+          :alt="breed.name"
+          class="breed-card__image"
+        >
+        <div
+          v-else
+          class="breed-card__image-placeholder"
+        >
+          No image available
+        </div>
+      </div>
+    </template>
+
     <template #title>
       <h3 class="breed-card__title">
         {{ breed.name }}
