@@ -71,6 +71,96 @@
         font-size: 14px;
     }
 
+    &__search {
+        display: flex;
+        align-items: flex-end;
+        gap: 16px;
+        margin-bottom: 28px;
+    }
+
+    &__field {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    &__field-label {
+        color: #77716b;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+    }
+
+    &__search-input,
+    &__group-select,
+    &__sort-select {
+        width: 100%;
+        height: 48px;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    &__search-input {
+        background: #fff;
+        color: #4b4540;
+        border: 1px solid #e8e5e1;
+        border-radius: 12px;
+        font-size: 14px;
+        box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &:focus,
+        &:enabled:focus {
+            border-color: #c9b8a6 !important;
+            box-shadow: 0 0 0 3px rgb(201 184 166 / 15%) !important;
+            outline: none;
+        }
+
+        &::placeholder {
+            color: #aaa39c;
+        }
+    }
+
+    &__group-select,
+    &__sort-select {
+        padding: 12px 16px;
+        border: 1px solid #e8e5e1;
+        border-radius: 12px;
+        background-color: #fff;
+        color: #4b4540;
+        font-size: 14px;
+        cursor: pointer;
+
+        &:focus {
+            outline: none;
+            border-color: #d6c8bb;
+        }
+    }
+
+    &__clear-button {
+        flex-shrink: 0;
+        height: 48px;
+        border: 1px solid #e8e5e1 !important;
+        border-radius: 12px;
+        color: #89664e;
+        background: #fff;
+        white-space: nowrap;
+        box-shadow: none;
+
+        &:hover:not(:disabled) {
+            background: #f5f0e9 !important;
+            border-color: #d6c8bb !important;
+            color: #89664e !important;
+        }
+
+        &:disabled {
+            opacity: 0.45;
+        }
+    }
+
     &__grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -115,6 +205,18 @@
         &__grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
+
+        &__search {
+            flex-wrap: wrap;
+        }
+
+        &__field {
+            flex: 1 1 calc(50% - 16px);
+        }
+
+        &__clear-button {
+            width: 100%;
+        }
     }
 }
 
@@ -133,6 +235,20 @@
 
         &__section-title {
             font-size: 24px;
+        }
+
+        &__search {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        &__field {
+            flex: 1 1 auto;
+            width: 100%;
+        }
+
+        &__clear-button {
+            width: 100%;
         }
     }
 }

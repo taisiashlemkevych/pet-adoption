@@ -1,20 +1,89 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import Button from 'primevue/button'
+import InputText from 'primevue/inputtext'
 import {
   BreedCard,
   getBreeds,
+  getGroups,
   type Breed,
+  type BreedGroup,
   type BreedPagination,
 } from '../../../entities/breed'
 
 const breeds = ref<Breed[]>([])
+const allBreeds = ref<Breed[]>([])
+const groups = ref<BreedGroup[]>([])
 const loading = ref(true)
+const searchLoading = ref(false)
 const error = ref('')
+const groupsError = ref('')
 const currentPage = ref(1)
 const pagination = ref<BreedPagination | null>(null)
+const searchQuery = ref('')
+const debouncedSearchQuery = ref('')
+const searchPage = ref(1)
+const allBreedsLoaded = ref(false)
+const selectedGroupId = ref('')
+const sortOrder = ref<'default' | 'asc' | 'desc'>('default')
 
 const pageSize = 12
+
+const hasActiveFilters = computed(
+  () =>
+    Boolean(
+      debouncedSearchQuery.value.trim() ||
+      selectedGroupId.value ||
+      sortOrder.value !== 'default',
+    ),
+)
+
+const canClearFilters = computed(
+  () =>
+    Boolean(
+      searchQuery.value ||
+      selectedGroupId.value ||
+      sortOrder.value !== 'default',
+    ),
+)
+
+const filteredBreeds = computed(() => {
+  const query = debouncedSearchQuery.value.trim().toLowerCase()
+  const source = hasActiveFilters.value ? allBreeds.value : breeds.value
+
+  const result = source.filter((breed) => {
+    const matchesName =
+      !query || breed.name.toLowerCase().includes(query)
+
+    const matchesGroup =
+      !selectedGroupId.value || breed.groupId === selectedGroupId.value
+
+    return matchesName && matchesGroup
+  })
+
+  if (sortOrder.value === 'asc') {
+    return [...result].sort((a, b) => a.name.localeCompare(b.name))
+  }
+
+  if (sortOrder.value === 'desc') {
+    return [...result].sort((a, b) => b.name.localeCompare(a.name))
+  }
+
+  return result
+})
+
+const visibleBreeds = computed(() => {
+  if (!hasActiveFilters.value) {
+    return breeds.value
+  }
+
+  const start = (searchPage.value - 1) * pageSize
+  return filteredBreeds.value.slice(start, start + pageSize)
+})
+
+const searchLastPage = computed(() =>
+  Math.max(1, Math.ceil(filteredBreeds.value.length / pageSize)),
+)
 
 const loadBreeds = async (page = currentPage.value) => {
   loading.value = true
@@ -22,10 +91,7 @@ const loadBreeds = async (page = currentPage.value) => {
   currentPage.value = page
 
   try {
-    const result = await getBreeds({
-      page,
-      pageSize,
-    })
+    const result = await getBreeds({ page, pageSize })
 
     breeds.value = result.data
     pagination.value = result.pagination
@@ -36,19 +102,107 @@ const loadBreeds = async (page = currentPage.value) => {
   }
 }
 
+const loadAllBreeds = async () => {
+  if (allBreedsLoaded.value) return
+
+  searchLoading.value = true
+  error.value = ''
+
+  try {
+    const firstPage = await getBreeds({ page: 1, pageSize })
+    const result = [...firstPage.data]
+
+    for (let page = 2; page <= firstPage.pagination.last; page++) {
+      const pageResult = await getBreeds({ page, pageSize })
+      result.push(...pageResult.data)
+    }
+
+    allBreeds.value = result
+    allBreedsLoaded.value = true
+  } catch {
+    error.value = 'Failed to load breeds. Please try again.'
+  } finally {
+    searchLoading.value = false
+  }
+}
+
+const loadGroups = async () => {
+  groupsError.value = ''
+
+  try {
+    groups.value = await getGroups()
+  } catch {
+    groupsError.value = 'Failed to load breed groups.'
+  }
+}
+
+const clearFilters = () => {
+  searchQuery.value = ''
+  debouncedSearchQuery.value = ''
+  selectedGroupId.value = ''
+  sortOrder.value = 'default'
+  searchPage.value = 1
+}
+
+watch(searchQuery, (value, _, onCleanup) => {
+  const timeout = setTimeout(async () => {
+    debouncedSearchQuery.value = value
+    searchPage.value = 1
+
+    if (value.trim() || selectedGroupId.value || sortOrder.value !== 'default') {
+      await loadAllBreeds()
+    }
+  }, 300)
+
+  onCleanup(() => clearTimeout(timeout))
+})
+
+watch(selectedGroupId, async () => {
+  searchPage.value = 1
+
+  if (selectedGroupId.value) {
+    await loadAllBreeds()
+  }
+})
+
+watch(sortOrder, async () => {
+  searchPage.value = 1
+
+  if (sortOrder.value !== 'default') {
+    await loadAllBreeds()
+  }
+})
+
 const nextPage = () => {
-  if (pagination.value?.next !== null && pagination.value?.next !== undefined) {
+  if (hasActiveFilters.value) {
+    if (searchPage.value < searchLastPage.value) {
+      searchPage.value++
+    }
+    return
+  }
+
+  if (pagination.value?.next != null) {
     loadBreeds(pagination.value.next)
   }
 }
 
 const previousPage = () => {
+  if (hasActiveFilters.value) {
+    if (searchPage.value > 1) {
+      searchPage.value--
+    }
+    return
+  }
+
   if (currentPage.value > 1) {
     loadBreeds(currentPage.value - 1)
   }
 }
 
-onMounted(() => loadBreeds(1))
+onMounted(() => {
+  loadBreeds(1)
+  loadGroups()
+})
 </script>
 
 <template>
@@ -81,15 +235,106 @@ onMounted(() => loadBreeds(1))
         </div>
 
         <span
-          v-if="!loading && !error && pagination"
+          v-if="!loading && !error && !hasActiveFilters && pagination"
           class="catalog__count"
         >
           {{ pagination.records }} breeds
         </span>
+
+        <span
+          v-else-if="hasActiveFilters && !searchLoading"
+          class="catalog__count"
+        >
+          {{ filteredBreeds.length }} breeds found
+        </span>
       </div>
 
+      <div class="catalog__search">
+        <div class="catalog__field">
+          <label
+            class="catalog__field-label"
+            for="breed-search"
+          >
+            Search
+          </label>
+          <InputText
+            id="breed-search"
+            v-model="searchQuery"
+            placeholder="Search breeds by name..."
+            class="catalog__search-input"
+          />
+        </div>
+
+        <div class="catalog__field">
+          <label
+            class="catalog__field-label"
+            for="breed-group"
+          >
+            Filter by group
+          </label>
+          <select
+            id="breed-group"
+            v-model="selectedGroupId"
+            class="catalog__group-select"
+          >
+            <option value="">
+              All groups
+            </option>
+
+            <option
+              v-for="group in groups"
+              :key="group.id"
+              :value="group.id"
+            >
+              {{ group.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="catalog__field">
+          <label
+            class="catalog__field-label"
+            for="breed-sort"
+          >
+            Sort by
+          </label>
+          <select
+            id="breed-sort"
+            v-model="sortOrder"
+            class="catalog__sort-select"
+          >
+            <option value="default">
+              Default order
+            </option>
+            <option value="asc">
+              Name: A–Z
+            </option>
+            <option value="desc">
+              Name: Z–A
+            </option>
+          </select>
+        </div>
+
+        <Button
+          label="Clear filters"
+          icon="pi pi-filter-slash"
+          severity="secondary"
+          outlined
+          class="catalog__clear-button"
+          :disabled="!canClearFilters"
+          @click="clearFilters"
+        />
+      </div>
+
+      <p
+        v-if="groupsError"
+        class="catalog__message catalog__message--error"
+      >
+        {{ groupsError }}
+      </p>
+
       <div
-        v-if="loading"
+        v-if="loading || searchLoading"
         class="catalog__message"
       >
         Loading breeds...
@@ -104,12 +349,12 @@ onMounted(() => loadBreeds(1))
           label="Try again"
           icon="pi pi-refresh"
           class="catalog__button"
-          @click="loadBreeds()"
+          @click="hasActiveFilters ? loadAllBreeds() : loadBreeds()"
         />
       </div>
 
       <div
-        v-else-if="breeds.length === 0"
+        v-else-if="visibleBreeds.length === 0"
         class="catalog__message"
       >
         No breeds found.
@@ -118,7 +363,7 @@ onMounted(() => loadBreeds(1))
       <template v-else>
         <div class="catalog__grid">
           <BreedCard
-            v-for="breed in breeds"
+            v-for="breed in visibleBreeds"
             :key="breed.id"
             :breed="breed"
           />
@@ -130,12 +375,21 @@ onMounted(() => loadBreeds(1))
             icon="pi pi-chevron-left"
             severity="secondary"
             outlined
-            :disabled="currentPage <= 1 || loading"
+            :disabled="
+              hasActiveFilters
+                ? searchPage <= 1
+                : currentPage <= 1
+            "
             @click="previousPage"
           />
 
           <span class="catalog__page-info">
-            Page {{ pagination?.current }} of {{ pagination?.last }}
+            <template v-if="hasActiveFilters">
+              Page {{ searchPage }} of {{ searchLastPage }}
+            </template>
+            <template v-else>
+              Page {{ pagination?.current }} of {{ pagination?.last }}
+            </template>
           </span>
 
           <Button
@@ -144,7 +398,11 @@ onMounted(() => loadBreeds(1))
             icon-pos="right"
             severity="secondary"
             outlined
-            :disabled="!pagination?.next || loading"
+            :disabled="
+              hasActiveFilters
+                ? searchPage >= searchLastPage
+                : !pagination?.next
+            "
             @click="nextPage"
           />
         </div>
