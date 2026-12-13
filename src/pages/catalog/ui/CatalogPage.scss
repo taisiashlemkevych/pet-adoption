@@ -108,6 +108,41 @@
         font-weight: 600;
         white-space: nowrap;
     }
+
+    &__search {
+        margin-bottom: 28px;
+    }
+
+    &__search-input {
+        width: 100%;
+        max-width: 420px;
+        padding: 12px 16px;
+        background: #fff;
+        color: #4b4540;
+        border: 1px solid #e8e5e1;
+        border-radius: 12px;
+        font-size: 14px;
+        box-shadow: 0 2px 8px rgb(0 0 0 / 4%);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &:focus,
+        &:enabled:focus {
+            border-color: #c9b8a6 !important;
+            box-shadow: 0 0 0 3px rgb(201 184 166 / 15%) !important;
+            outline: none;
+        }
+
+        &::placeholder {
+            color: #aaa39c;
+        }
+
+        &:focus {
+            border-color: #c9b8a6;
+            box-shadow: 0 0 0 3px rgb(201 184 166 / 15%);
+            outline: none;
+        }
+    }
+
 }
 
 @media (max-width: 900px) {
