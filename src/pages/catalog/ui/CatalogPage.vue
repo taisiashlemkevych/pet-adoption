@@ -25,18 +25,33 @@ const debouncedSearchQuery = ref('')
 const searchPage = ref(1)
 const allBreedsLoaded = ref(false)
 const selectedGroupId = ref('')
+const sortOrder = ref<'default' | 'asc' | 'desc'>('default')
 
 const pageSize = 12
 
 const hasActiveFilters = computed(
-  () => Boolean(debouncedSearchQuery.value.trim() || selectedGroupId.value),
+  () =>
+    Boolean(
+      debouncedSearchQuery.value.trim() ||
+      selectedGroupId.value ||
+      sortOrder.value !== 'default',
+    ),
+)
+
+const canClearFilters = computed(
+  () =>
+    Boolean(
+      searchQuery.value ||
+      selectedGroupId.value ||
+      sortOrder.value !== 'default',
+    ),
 )
 
 const filteredBreeds = computed(() => {
   const query = debouncedSearchQuery.value.trim().toLowerCase()
   const source = hasActiveFilters.value ? allBreeds.value : breeds.value
 
-  return source.filter((breed) => {
+  const result = source.filter((breed) => {
     const matchesName =
       !query || breed.name.toLowerCase().includes(query)
 
@@ -45,6 +60,16 @@ const filteredBreeds = computed(() => {
 
     return matchesName && matchesGroup
   })
+
+  if (sortOrder.value === 'asc') {
+    return [...result].sort((a, b) => a.name.localeCompare(b.name))
+  }
+
+  if (sortOrder.value === 'desc') {
+    return [...result].sort((a, b) => b.name.localeCompare(a.name))
+  }
+
+  return result
 })
 
 const visibleBreeds = computed(() => {
@@ -111,12 +136,20 @@ const loadGroups = async () => {
   }
 }
 
+const clearFilters = () => {
+  searchQuery.value = ''
+  debouncedSearchQuery.value = ''
+  selectedGroupId.value = ''
+  sortOrder.value = 'default'
+  searchPage.value = 1
+}
+
 watch(searchQuery, (value, _, onCleanup) => {
   const timeout = setTimeout(async () => {
     debouncedSearchQuery.value = value
     searchPage.value = 1
 
-    if (value.trim() || selectedGroupId.value) {
+    if (value.trim() || selectedGroupId.value || sortOrder.value !== 'default') {
       await loadAllBreeds()
     }
   }, 300)
@@ -128,6 +161,14 @@ watch(selectedGroupId, async () => {
   searchPage.value = 1
 
   if (selectedGroupId.value) {
+    await loadAllBreeds()
+  }
+})
+
+watch(sortOrder, async () => {
+  searchPage.value = 1
+
+  if (sortOrder.value !== 'default') {
     await loadAllBreeds()
   }
 })
@@ -209,28 +250,80 @@ onMounted(() => {
       </div>
 
       <div class="catalog__search">
-        <InputText
-          v-model="searchQuery"
-          placeholder="Search breeds by name..."
-          class="catalog__search-input"
-        />
-
-        <select
-          v-model="selectedGroupId"
-          class="catalog__group-select"
-        >
-          <option value="">
-            All groups
-          </option>
-
-          <option
-            v-for="group in groups"
-            :key="group.id"
-            :value="group.id"
+        <div class="catalog__field">
+          <label
+            class="catalog__field-label"
+            for="breed-search"
           >
-            {{ group.name }}
-          </option>
-        </select>
+            Search
+          </label>
+          <InputText
+            id="breed-search"
+            v-model="searchQuery"
+            placeholder="Search breeds by name..."
+            class="catalog__search-input"
+          />
+        </div>
+
+        <div class="catalog__field">
+          <label
+            class="catalog__field-label"
+            for="breed-group"
+          >
+            Filter by group
+          </label>
+          <select
+            id="breed-group"
+            v-model="selectedGroupId"
+            class="catalog__group-select"
+          >
+            <option value="">
+              All groups
+            </option>
+
+            <option
+              v-for="group in groups"
+              :key="group.id"
+              :value="group.id"
+            >
+              {{ group.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="catalog__field">
+          <label
+            class="catalog__field-label"
+            for="breed-sort"
+          >
+            Sort by
+          </label>
+          <select
+            id="breed-sort"
+            v-model="sortOrder"
+            class="catalog__sort-select"
+          >
+            <option value="default">
+              Default order
+            </option>
+            <option value="asc">
+              Name: A–Z
+            </option>
+            <option value="desc">
+              Name: Z–A
+            </option>
+          </select>
+        </div>
+
+        <Button
+          label="Clear filters"
+          icon="pi pi-filter-slash"
+          severity="secondary"
+          outlined
+          class="catalog__clear-button"
+          :disabled="!canClearFilters"
+          @click="clearFilters"
+        />
       </div>
 
       <p
@@ -256,7 +349,7 @@ onMounted(() => {
           label="Try again"
           icon="pi pi-refresh"
           class="catalog__button"
-          @click="loadBreeds()"
+          @click="hasActiveFilters ? loadAllBreeds() : loadBreeds()"
         />
       </div>
 
