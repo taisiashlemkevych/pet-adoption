@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
 import {
@@ -11,6 +12,15 @@ import {
   type BreedPagination,
 } from '../../../entities/breed'
 
+const route = useRoute()
+const router = useRouter()
+
+const getQueryValue = (value: unknown): string =>
+  typeof value === 'string' ? value : ''
+
+const initialSearch = getQueryValue(route.query.search)
+const initialSort = getQueryValue(route.query.sort)
+
 const breeds = ref<Breed[]>([])
 const allBreeds = ref<Breed[]>([])
 const groups = ref<BreedGroup[]>([])
@@ -20,12 +30,16 @@ const error = ref('')
 const groupsError = ref('')
 const currentPage = ref(1)
 const pagination = ref<BreedPagination | null>(null)
-const searchQuery = ref('')
-const debouncedSearchQuery = ref('')
+const searchQuery = ref(initialSearch)
+const debouncedSearchQuery = ref(initialSearch)
 const searchPage = ref(1)
 const allBreedsLoaded = ref(false)
-const selectedGroupId = ref('')
-const sortOrder = ref<'default' | 'asc' | 'desc'>('default')
+const selectedGroupId = ref(getQueryValue(route.query.group))
+const sortOrder = ref<'default' | 'asc' | 'desc'>(
+  initialSort === 'asc' || initialSort === 'desc'
+    ? initialSort
+    : 'default',
+)
 
 const pageSize = 12
 
@@ -149,7 +163,11 @@ watch(searchQuery, (value, _, onCleanup) => {
     debouncedSearchQuery.value = value
     searchPage.value = 1
 
-    if (value.trim() || selectedGroupId.value || sortOrder.value !== 'default') {
+    if (
+      value.trim() ||
+      selectedGroupId.value ||
+      sortOrder.value !== 'default'
+    ) {
       await loadAllBreeds()
     }
   }, 300)
@@ -172,6 +190,58 @@ watch(sortOrder, async () => {
     await loadAllBreeds()
   }
 })
+
+watch(
+  [debouncedSearchQuery, selectedGroupId, sortOrder],
+  async ([search, group, sort]) => {
+    const query = { ...route.query }
+
+    if (search.trim()) {
+      query.search = search.trim()
+    } else {
+      delete query.search
+    }
+
+    if (group) {
+      query.group = group
+    } else {
+      delete query.group
+    }
+
+    if (sort !== 'default') {
+      query.sort = sort
+    } else {
+      delete query.sort
+    }
+
+    const isSameQuery =
+      route.query.search === query.search &&
+      route.query.group === query.group &&
+      route.query.sort === query.sort
+
+    if (!isSameQuery) {
+      await router.push({ query })
+    }
+  },
+)
+
+watch(
+  () => [route.query.search, route.query.group, route.query.sort],
+  ([search, group, sort]) => {
+    searchQuery.value = getQueryValue(search)
+    debouncedSearchQuery.value = getQueryValue(search)
+    selectedGroupId.value = getQueryValue(group)
+
+    const sortValue = getQueryValue(sort)
+
+    sortOrder.value =
+      sortValue === 'asc' || sortValue === 'desc'
+        ? sortValue
+        : 'default'
+
+    searchPage.value = 1
+  },
+)
 
 const nextPage = () => {
   if (hasActiveFilters.value) {
@@ -202,6 +272,14 @@ const previousPage = () => {
 onMounted(() => {
   loadBreeds(1)
   loadGroups()
+
+  if (
+    initialSearch.trim() ||
+    selectedGroupId.value ||
+    sortOrder.value !== 'default'
+  ) {
+    loadAllBreeds()
+  }
 })
 </script>
 
@@ -375,10 +453,9 @@ onMounted(() => {
             icon="pi pi-chevron-left"
             severity="secondary"
             outlined
-            :disabled="
-              hasActiveFilters
-                ? searchPage <= 1
-                : currentPage <= 1
+            :disabled="hasActiveFilters
+              ? searchPage <= 1
+              : currentPage <= 1
             "
             @click="previousPage"
           />
@@ -398,10 +475,9 @@ onMounted(() => {
             icon-pos="right"
             severity="secondary"
             outlined
-            :disabled="
-              hasActiveFilters
-                ? searchPage >= searchLastPage
-                : !pagination?.next
+            :disabled="hasActiveFilters
+              ? searchPage >= searchLastPage
+              : !pagination?.next
             "
             @click="nextPage"
           />
