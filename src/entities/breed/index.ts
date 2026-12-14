@@ -18,4 +18,5 @@ export type {
 
 export { getGroups } from "./api/groupRepository";
 export { prefetchBreed } from "./model/breedCache";
+export { useBreedDetails } from "./model/useBreedDetails";
 export { default as BreedCard } from './ui/BreedCard.vue'
