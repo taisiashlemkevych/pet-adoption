@@ -70,6 +70,29 @@
         padding: 0;
     }
 
+    &--compact {
+        .breed-card__image-wrapper {
+            height: 220px;
+        }
+
+        :deep(.p-card-body) {
+            padding: 18px 20px;
+        }
+
+        :deep(.p-card-title) {
+            margin-bottom: 10px;
+        }
+
+        .breed-card__title {
+            font-size: 19px;
+        }
+
+        .breed-card__details {
+            gap: 8px;
+            margin-top: 0;
+        }
+    }
+
     &__title {
         margin: 0;
         color: #393632;

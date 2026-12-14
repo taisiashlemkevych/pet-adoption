@@ -130,8 +130,7 @@
 
   &__top-row {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 14px;
@@ -139,8 +138,10 @@
 
   &__badges {
     display: flex;
+    flex: 1;
     flex-wrap: wrap;
     gap: 8px;
+    min-width: 0;
   }
 
   &__badge {
