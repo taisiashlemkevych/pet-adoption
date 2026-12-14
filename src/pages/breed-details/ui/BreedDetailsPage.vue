@@ -12,6 +12,14 @@ const { breed, groupName, isLoading, error, loadBreed } = useBreedDetails()
 
 const breedId = computed(() => String(route.params.id ?? ''))
 
+const cameFromFavorites = computed(
+  () => router.options.history.state.back === '/favorites',
+)
+
+const backLabel = computed(() =>
+  cameFromFavorites.value ? '← Back to favorites' : '← Back to catalog',
+)
+
 watch(
   breedId,
   (id) => {
@@ -42,7 +50,7 @@ function handleBack(): void {
         class="breed-details-page__back-btn"
         @click="handleBack"
       >
-        ← Back to catalog
+        {{ backLabel }}
       </button>
 
       <div

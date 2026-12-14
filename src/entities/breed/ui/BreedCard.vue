@@ -4,9 +4,15 @@ import Card from 'primevue/card'
 import type { Breed } from '../model/types'
 import { prefetchBreed } from '../model/breedCache'
 
-const props = defineProps<{
-  breed: Breed
-}>()
+const props = withDefaults(
+  defineProps<{
+    breed: Breed
+    compact?: boolean
+  }>(),
+  {
+    compact: false,
+  },
+)
 
 const router = useRouter()
 
@@ -25,6 +31,7 @@ function handleOpenDetails(): void {
 <template>
   <Card
     class="breed-card"
+    :class="{ 'breed-card--compact': compact }"
     role="link"
     tabindex="0"
     @mouseenter="handlePrefetch"
@@ -64,7 +71,10 @@ function handleOpenDetails(): void {
 
     <template #content>
       <div class="breed-card__content">
-        <p class="breed-card__description">
+        <p
+          v-if="!compact"
+          class="breed-card__description"
+        >
           {{ breed.description || 'No description available.' }}
         </p>
 
