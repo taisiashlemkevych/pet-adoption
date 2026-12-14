@@ -46,6 +46,13 @@ function handleOpenDetails(): void {
         >
           No image available
         </div>
+
+        <div
+          v-if="$slots.action"
+          class="breed-card__action"
+        >
+          <slot name="action" />
+        </div>
       </div>
     </template>
 

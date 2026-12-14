@@ -11,6 +11,7 @@ import {
   type BreedGroup,
   type BreedPagination,
 } from '../../../entities/breed'
+import { FavoriteButton } from '../../../features/toggle-favorite'
 
 const route = useRoute()
 const router = useRouter()
@@ -480,7 +481,11 @@ onMounted(() => {
             v-for="breed in visibleBreeds"
             :key="breed.id"
             :breed="breed"
-          />
+          >
+            <template #action>
+              <FavoriteButton :breed="breed" />
+            </template>
+          </BreedCard>
         </div>
 
         <div class="catalog__pagination">

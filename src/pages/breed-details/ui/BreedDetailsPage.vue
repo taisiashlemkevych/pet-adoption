@@ -3,6 +3,7 @@ import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import ProgressSpinner from 'primevue/progressspinner'
 import { useBreedDetails } from '../../../entities/breed'
+import { FavoriteButton } from '../../../features/toggle-favorite'
 
 const route = useRoute()
 const router = useRouter()
@@ -108,20 +109,27 @@ function handleBack(): void {
         </div>
 
         <div class="breed-details-page__info">
-          <div class="breed-details-page__badges">
-            <span
-              v-if="groupName"
-              class="breed-details-page__badge"
-            >
-              Group: {{ groupName }}
-            </span>
+          <div class="breed-details-page__top-row">
+            <div class="breed-details-page__badges">
+              <span
+                v-if="groupName"
+                class="breed-details-page__badge"
+              >
+                Group: {{ groupName }}
+              </span>
 
-            <span
-              class="breed-details-page__badge"
-              :class="{ 'breed-details-page__badge--accent': breed.hypoallergenic }"
-            >
-              {{ breed.hypoallergenic ? 'Hypoallergenic' : 'Non-hypoallergenic' }}
-            </span>
+              <span
+                class="breed-details-page__badge"
+                :class="{ 'breed-details-page__badge--accent': breed.hypoallergenic }"
+              >
+                {{ breed.hypoallergenic ? 'Hypoallergenic' : 'Non-hypoallergenic' }}
+              </span>
+            </div>
+
+            <FavoriteButton
+              :breed="breed"
+              variant="button"
+            />
           </div>
 
           <h1 class="breed-details-page__title">
