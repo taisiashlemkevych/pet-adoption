@@ -4,5 +4,9 @@ import { AppHeader } from './widgets/header'
 
 <template>
   <AppHeader />
-  <RouterView />
+  <RouterView v-slot="{ Component }">
+    <KeepAlive include="CatalogPage">
+      <component :is="Component" />
+    </KeepAlive>
+  </RouterView>
 </template>

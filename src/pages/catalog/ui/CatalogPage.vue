@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed, onActivated, onMounted, ref, watch } from 'vue'
+import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
 import {
@@ -307,6 +307,22 @@ const previousPage = () => {
   }
 }
 
+defineOptions({
+  name: 'CatalogPage',
+})
+
+const savedScrollY = ref(0)
+
+onBeforeRouteLeave(() => {
+  savedScrollY.value = window.scrollY
+})
+
+onActivated(() => {
+  if (savedScrollY.value > 0) {
+    window.scrollTo({ top: savedScrollY.value })
+  }
+})
+
 onMounted(() => {
   loadBreeds(initialPage)
   loadGroups()
@@ -457,6 +473,8 @@ onMounted(() => {
           v-if="loading || searchLoading"
           key="loading"
           class="catalog__message"
+          role="status"
+          aria-live="polite"
         >
           Loading breeds...
         </div>
@@ -506,7 +524,10 @@ onMounted(() => {
             </BreedCard>
           </TransitionGroup>
 
-          <div class="catalog__pagination">
+          <nav
+            class="catalog__pagination"
+            aria-label="Catalog pagination"
+          >
             <Button
               label="Previous"
               icon="pi pi-chevron-left"
@@ -540,7 +561,7 @@ onMounted(() => {
               "
               @click="nextPage"
             />
-          </div>
+          </nav>
         </div>
       </Transition>
     </section>

@@ -34,10 +34,12 @@ function handleOpenDetails(): void {
     :class="{ 'breed-card--compact': compact }"
     role="link"
     tabindex="0"
+    :aria-label="`View details for ${breed.name}`"
     @mouseenter="handlePrefetch"
     @focusin="handlePrefetch"
     @click="handleOpenDetails"
     @keydown.enter.prevent="handleOpenDetails"
+    @keydown.space.prevent="handleOpenDetails"
   >
     <template #header>
       <div class="breed-card__image-wrapper">
