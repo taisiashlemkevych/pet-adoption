@@ -30,6 +30,7 @@
     border-radius: 16px;
     background-color: #fff;
     color: #393632;
+    cursor: pointer;
     box-shadow: 0 3px 12px rgb(0 0 0 / 5%);
     transition: transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -37,6 +38,11 @@
     &:hover {
         transform: translateY(-4px);
         box-shadow: 0 8px 20px rgb(0 0 0 / 9%);
+    }
+
+    &:focus-visible {
+        outline: 2px solid #a17b60;
+        outline-offset: 2px;
     }
 
     :deep(.p-card-body) {
