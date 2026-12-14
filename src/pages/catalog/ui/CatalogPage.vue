@@ -12,6 +12,7 @@ import {
   type BreedPagination,
 } from '../../../entities/breed'
 import { FavoriteButton } from '../../../features/toggle-favorite'
+import { EmptyState } from '../../../shared/ui'
 
 const route = useRoute()
 const router = useRouter()
@@ -468,12 +469,15 @@ onMounted(() => {
         />
       </div>
 
-      <div
+      <EmptyState
         v-else-if="visibleBreeds.length === 0"
-        class="catalog__message"
-      >
-        No breeds found.
-      </div>
+        title="No breeds found"
+        description="Try adjusting your search query or clearing the active group and sorting filters."
+        icon="pi-search"
+        :action-label="canClearFilters ? 'Clear filters' : ''"
+        action-icon="pi pi-filter-slash"
+        @action="clearFilters"
+      />
 
       <template v-else>
         <div class="catalog__grid">

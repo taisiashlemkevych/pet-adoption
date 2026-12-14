@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import Button from 'primevue/button'
 import { BreedCard, useFavoritesStore } from '../../../entities/breed'
 import { FavoriteButton } from '../../../features/toggle-favorite'
+import { EmptyState } from '../../../shared/ui'
 
 const router = useRouter()
 const favoritesStore = useFavoritesStore()
@@ -73,29 +73,15 @@ function handleGoToCatalog(): void {
         </div>
       </section>
 
-      <div
+      <EmptyState
         v-if="favoritesStore.favoritesCount === 0"
-        class="favorites-page__empty"
-      >
-        <div class="favorites-page__empty-icon">
-          <i
-            class="pi pi-heart"
-            aria-hidden="true"
-          />
-        </div>
-        <h2 class="favorites-page__empty-title">
-          No favorite breeds yet
-        </h2>
-        <p class="favorites-page__empty-text">
-          Save breeds you like by clicking the heart icon on any breed card or details page.
-        </p>
-        <Button
-          label="Browse catalog"
-          icon="pi pi-arrow-left"
-          class="favorites-page__empty-button"
-          @click="handleGoToCatalog"
-        />
-      </div>
+        title="No favorite breeds yet"
+        description="Save breeds you like by clicking the heart icon on any breed card or details page."
+        icon="pi-heart"
+        action-label="Browse catalog"
+        action-icon="pi pi-arrow-left"
+        @action="handleGoToCatalog"
+      />
 
       <section
         v-else
