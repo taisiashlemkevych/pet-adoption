@@ -73,39 +73,48 @@ function handleGoToCatalog(): void {
         </div>
       </section>
 
-      <EmptyState
-        v-if="favoritesStore.favoritesCount === 0"
-        title="No favorite breeds yet"
-        description="Save breeds you like by clicking the heart icon on any breed card or details page."
-        icon="pi-heart"
-        action-label="Browse catalog"
-        action-icon="pi pi-arrow-left"
-        @action="handleGoToCatalog"
-      />
-
-      <section
-        v-else
-        class="favorites-page__section"
+      <Transition
+        name="fade-slide"
+        mode="out-in"
       >
-        <div class="favorites-page__section-heading">
-          <h2 class="favorites-page__section-title">
-            Your favorites
-          </h2>
-        </div>
+        <EmptyState
+          v-if="favoritesStore.favoritesCount === 0"
+          title="No favorite breeds yet"
+          description="Save breeds you like by clicking the heart icon on any breed card or details page."
+          icon="pi-heart"
+          action-label="Browse catalog"
+          action-icon="pi pi-arrow-left"
+          @action="handleGoToCatalog"
+        />
 
-        <div class="favorites-page__grid">
-          <BreedCard
-            v-for="breed in favoritesStore.favorites"
-            :key="breed.id"
-            :breed="breed"
-            compact
+        <section
+          v-else
+          class="favorites-page__section"
+        >
+          <div class="favorites-page__section-heading">
+            <h2 class="favorites-page__section-title">
+              Your favorites
+            </h2>
+          </div>
+
+          <TransitionGroup
+            name="favorites-grid"
+            tag="div"
+            class="favorites-page__grid"
           >
-            <template #action>
-              <FavoriteButton :breed="breed" />
-            </template>
-          </BreedCard>
-        </div>
-      </section>
+            <BreedCard
+              v-for="breed in favoritesStore.favorites"
+              :key="breed.id"
+              :breed="breed"
+              compact
+            >
+              <template #action>
+                <FavoriteButton :breed="breed" />
+              </template>
+            </BreedCard>
+          </TransitionGroup>
+        </section>
+      </Transition>
     </div>
   </main>
 </template>
