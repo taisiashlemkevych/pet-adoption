@@ -18,8 +18,14 @@ const router = useRouter()
 const getQueryValue = (value: unknown): string =>
   typeof value === 'string' ? value : ''
 
+const parsePageQuery = (value: unknown): number => {
+  const parsed = Number(getQueryValue(value))
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : 1
+}
+
 const initialSearch = getQueryValue(route.query.search)
 const initialSort = getQueryValue(route.query.sort)
+const initialPage = parsePageQuery(route.query.page)
 
 const breeds = ref<Breed[]>([])
 const allBreeds = ref<Breed[]>([])
@@ -28,11 +34,11 @@ const loading = ref(true)
 const searchLoading = ref(false)
 const error = ref('')
 const groupsError = ref('')
-const currentPage = ref(1)
+const currentPage = ref(initialPage)
 const pagination = ref<BreedPagination | null>(null)
 const searchQuery = ref(initialSearch)
 const debouncedSearchQuery = ref(initialSearch)
-const searchPage = ref(1)
+const searchPage = ref(initialPage)
 const allBreedsLoaded = ref(false)
 const selectedGroupId = ref(getQueryValue(route.query.group))
 const sortOrder = ref<'default' | 'asc' | 'desc'>(
@@ -59,6 +65,10 @@ const canClearFilters = computed(
       selectedGroupId.value ||
       sortOrder.value !== 'default',
     ),
+)
+
+const activePage = computed(() =>
+  hasActiveFilters.value ? searchPage.value : currentPage.value,
 )
 
 const filteredBreeds = computed(() => {
@@ -156,6 +166,7 @@ const clearFilters = () => {
   selectedGroupId.value = ''
   sortOrder.value = 'default'
   searchPage.value = 1
+  currentPage.value = 1
 }
 
 watch(searchQuery, (value, _, onCleanup) => {
@@ -192,8 +203,8 @@ watch(sortOrder, async () => {
 })
 
 watch(
-  [debouncedSearchQuery, selectedGroupId, sortOrder],
-  async ([search, group, sort]) => {
+  [debouncedSearchQuery, selectedGroupId, sortOrder, activePage],
+  async ([search, group, sort, page]) => {
     const query = { ...route.query }
 
     if (search.trim()) {
@@ -214,10 +225,17 @@ watch(
       delete query.sort
     }
 
+    if (page > 1) {
+      query.page = String(page)
+    } else {
+      delete query.page
+    }
+
     const isSameQuery =
       route.query.search === query.search &&
       route.query.group === query.group &&
-      route.query.sort === query.sort
+      route.query.sort === query.sort &&
+      route.query.page === query.page
 
     if (!isSameQuery) {
       await router.push({ query })
@@ -226,20 +244,38 @@ watch(
 )
 
 watch(
-  () => [route.query.search, route.query.group, route.query.sort],
-  ([search, group, sort]) => {
-    searchQuery.value = getQueryValue(search)
-    debouncedSearchQuery.value = getQueryValue(search)
-    selectedGroupId.value = getQueryValue(group)
-
+  () => [route.query.search, route.query.group, route.query.sort, route.query.page],
+  ([search, group, sort, page]) => {
+    const nextSearch = getQueryValue(search)
+    const nextGroup = getQueryValue(group)
     const sortValue = getQueryValue(sort)
-
-    sortOrder.value =
+    const nextSort =
       sortValue === 'asc' || sortValue === 'desc'
         ? sortValue
         : 'default'
+    const nextPage = parsePageQuery(page)
 
-    searchPage.value = 1
+    const filtersChanged =
+      debouncedSearchQuery.value !== nextSearch ||
+      selectedGroupId.value !== nextGroup ||
+      sortOrder.value !== nextSort
+
+    searchQuery.value = nextSearch
+    debouncedSearchQuery.value = nextSearch
+    selectedGroupId.value = nextGroup
+    sortOrder.value = nextSort
+
+    if (filtersChanged) {
+      searchPage.value = 1
+      currentPage.value = 1
+      return
+    }
+
+    if (hasActiveFilters.value) {
+      searchPage.value = nextPage
+    } else if (currentPage.value !== nextPage) {
+      void loadBreeds(nextPage)
+    }
   },
 )
 
@@ -270,7 +306,7 @@ const previousPage = () => {
 }
 
 onMounted(() => {
-  loadBreeds(1)
+  loadBreeds(initialPage)
   loadGroups()
 
   if (

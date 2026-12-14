@@ -1,14 +1,37 @@
 <script setup lang="ts">
+import { useRouter } from 'vue-router'
 import Card from 'primevue/card'
 import type { Breed } from '../model/types'
+import { prefetchBreed } from '../model/breedCache'
 
-defineProps<{
+const props = defineProps<{
   breed: Breed
 }>()
+
+const router = useRouter()
+
+function handlePrefetch(): void {
+  prefetchBreed(props.breed.id)
+}
+
+function handleOpenDetails(): void {
+  void router.push({
+    name: 'breed-details',
+    params: { id: props.breed.id },
+  })
+}
 </script>
 
 <template>
-  <Card class="breed-card">
+  <Card
+    class="breed-card"
+    role="link"
+    tabindex="0"
+    @mouseenter="handlePrefetch"
+    @focusin="handlePrefetch"
+    @click="handleOpenDetails"
+    @keydown.enter.prevent="handleOpenDetails"
+  >
     <template #header>
       <div class="breed-card__image-wrapper">
         <img
