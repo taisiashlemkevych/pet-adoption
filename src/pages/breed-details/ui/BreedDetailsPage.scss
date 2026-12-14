@@ -4,7 +4,7 @@
   background-color: #fbf9f6;
   color: #393632;
 
- &__container {
+  &__container {
     max-width: 1160px;
     margin: 0 auto;
   }
@@ -75,7 +75,7 @@
     }
   }
 
-&__card {
+  &__card {
     display: grid;
     grid-template-columns: 540px 1fr;
     height: 480px;
@@ -121,18 +121,26 @@
     font-size: 15px;
   }
 
-&__info {
+  &__info {
     display: flex;
     flex-direction: column;
     min-height: 0;
     padding: 32px;
   }
 
+  &__top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
   &__badges {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 14px;
   }
 
   &__badge {
@@ -159,7 +167,7 @@
     line-height: 1.2;
   }
 
- &__description {
+  &__description {
     flex: 1;
     min-height: 0;
     margin: 0 0 24px;
