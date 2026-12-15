@@ -20,6 +20,22 @@ const router = createRouter({
         ),
     },
     {
+      path: '/pets',
+      name: 'pets',
+      component: () =>
+        import('../../pages/pets').then(
+          (module) => module.PetsPage,
+        ),
+    },
+    {
+      path: '/pets/:id',
+      name: 'pet-details',
+      component: () =>
+        import('../../pages/pet-details').then(
+          (module) => module.PetDetailsPage,
+        ),
+    },
+    {
       path: '/favorites',
       name: 'favorites',
       component: () =>

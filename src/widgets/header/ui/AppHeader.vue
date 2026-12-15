@@ -31,6 +31,14 @@ const favoritesStore = useFavoritesStore()
         </RouterLink>
 
         <RouterLink
+          to="/pets"
+          class="app-header__link"
+          active-class="app-header__link--active"
+        >
+          Pets
+        </RouterLink>
+
+        <RouterLink
           to="/favorites"
           class="app-header__link"
           active-class="app-header__link--active"
