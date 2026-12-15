@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { computed, onActivated, onMounted, ref, watch } from 'vue'
+import { onBeforeRouteLeave, useRoute, useRouter } from 'vue-router'
 import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
 import {
@@ -12,6 +12,7 @@ import {
   type BreedPagination,
 } from '../../../entities/breed'
 import { FavoriteButton } from '../../../features/toggle-favorite'
+import { EmptyState } from '../../../shared/ui'
 
 const route = useRoute()
 const router = useRouter()
@@ -306,6 +307,22 @@ const previousPage = () => {
   }
 }
 
+defineOptions({
+  name: 'CatalogPage',
+})
+
+const savedScrollY = ref(0)
+
+onBeforeRouteLeave(() => {
+  savedScrollY.value = window.scrollY
+})
+
+onActivated(() => {
+  if (savedScrollY.value > 0) {
+    window.scrollTo({ top: savedScrollY.value })
+  }
+})
+
 onMounted(() => {
   loadBreeds(initialPage)
   loadGroups()
@@ -448,82 +465,105 @@ onMounted(() => {
         {{ groupsError }}
       </p>
 
-      <div
-        v-if="loading || searchLoading"
-        class="catalog__message"
+      <Transition
+        name="catalog-fade"
+        mode="out-in"
       >
-        Loading breeds...
-      </div>
+        <div
+          v-if="loading || searchLoading"
+          key="loading"
+          class="catalog__message"
+          role="status"
+          aria-live="polite"
+        >
+          Loading breeds...
+        </div>
 
-      <div
-        v-else-if="error"
-        class="catalog__message catalog__message--error"
-      >
-        <p>{{ error }}</p>
-        <Button
-          label="Try again"
-          icon="pi pi-refresh"
-          class="catalog__button"
-          @click="hasActiveFilters ? loadAllBreeds() : loadBreeds()"
+        <div
+          v-else-if="error"
+          key="error"
+          class="catalog__message catalog__message--error"
+        >
+          <p>{{ error }}</p>
+          <Button
+            label="Try again"
+            icon="pi pi-refresh"
+            class="catalog__button"
+            @click="hasActiveFilters ? loadAllBreeds() : loadBreeds()"
+          />
+        </div>
+
+        <EmptyState
+          v-else-if="visibleBreeds.length === 0"
+          key="empty"
+          title="No breeds found"
+          description="Try adjusting your search query or clearing the active group and sorting filters."
+          icon="pi-search"
+          :action-label="canClearFilters ? 'Clear filters' : ''"
+          action-icon="pi pi-filter-slash"
+          @action="clearFilters"
         />
-      </div>
 
-      <div
-        v-else-if="visibleBreeds.length === 0"
-        class="catalog__message"
-      >
-        No breeds found.
-      </div>
-
-      <template v-else>
-        <div class="catalog__grid">
-          <BreedCard
-            v-for="breed in visibleBreeds"
-            :key="breed.id"
-            :breed="breed"
+        <div
+          v-else
+          key="results"
+        >
+          <TransitionGroup
+            name="catalog-grid"
+            tag="div"
+            class="catalog__grid"
           >
-            <template #action>
-              <FavoriteButton :breed="breed" />
-            </template>
-          </BreedCard>
+            <BreedCard
+              v-for="breed in visibleBreeds"
+              :key="breed.id"
+              :breed="breed"
+            >
+              <template #action>
+                <FavoriteButton :breed="breed" />
+              </template>
+            </BreedCard>
+          </TransitionGroup>
+
+          <nav
+            class="catalog__pagination"
+            aria-label="Catalog pagination"
+          >
+            <Button
+              label="Previous"
+              icon="pi pi-chevron-left"
+              severity="secondary"
+              outlined
+              :disabled="hasActiveFilters
+                ? searchPage <= 1
+                : currentPage <= 1
+              "
+              @click="previousPage"
+            />
+
+            <span class="catalog__page-info">
+              <template v-if="hasActiveFilters">
+                Page {{ searchPage }} of {{ searchLastPage }}
+              </template>
+              <template v-else>
+                Page {{ pagination?.current }} of {{ pagination?.last }}
+              </template>
+            </span>
+
+            <Button
+              label="Next"
+              icon="pi pi-chevron-right"
+              icon-pos="right"
+              severity="secondary"
+              outlined
+              :disabled="hasActiveFilters
+                ? searchPage >= searchLastPage
+                : !pagination?.next
+              "
+              @click="nextPage"
+            />
+          </nav>
         </div>
-
-        <div class="catalog__pagination">
-          <Button
-            label="Previous"
-            icon="pi pi-chevron-left"
-            severity="secondary"
-            outlined
-            :disabled="hasActiveFilters
-              ? searchPage <= 1
-              : currentPage <= 1
-            "
-            @click="previousPage"
-          />
-
-          <span class="catalog__page-info">
-            <template v-if="hasActiveFilters">
-              Page {{ searchPage }} of {{ searchLastPage }}
-            </template>
-            <template v-else>
-              Page {{ pagination?.current }} of {{ pagination?.last }}
-            </template>
-          </span>
-
-          <Button
-            label="Next"
-            icon="pi pi-chevron-right"
-            icon-pos="right"
-            severity="secondary"
-            outlined
-            :disabled="hasActiveFilters
-              ? searchPage >= searchLastPage
-              : !pagination?.next
-            "
-            @click="nextPage"
-          />
-        </div>
-      </template>
+      </Transition>
     </section>
   </main>
 </template>

@@ -260,3 +260,30 @@
         }
     }
 }
+
+.catalog-grid-move,
+.catalog-grid-enter-active,
+.catalog-grid-leave-active {
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.catalog-grid-enter-from,
+.catalog-grid-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.catalog-fade-enter-active,
+.catalog-fade-leave-active {
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+}
+
+.catalog-fade-enter-from,
+.catalog-fade-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
+}
