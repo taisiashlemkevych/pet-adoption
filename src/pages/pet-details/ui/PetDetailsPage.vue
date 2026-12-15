@@ -75,59 +75,126 @@ function goToEdit(): void {
 </script>
 
 <template>
-    <main class="pet-details-page">
-        <div class="pet-details-page__container">
-        <header class="pet-details-page__header">
-            <Button
-            type="button"
-            label="Back to Pets"
-            icon="pi pi-arrow-left"
-            @click="goBack"
-            />
-        </header>
-    
-        <EmptyState
-            v-if="!pet"
-            title="Pet Not Found"
-            description="The pet you are looking for does not exist or has been removed."
+  <main class="pet-details-page">
+    <div class="pet-details-page__container">
+      <div class="pet-details-page__top-bar">
+        <Button
+          type="button"
+          label="Back to Pets"
+          icon="pi pi-arrow-left"
+          severity="secondary"
+          text
+          @click="goBack"
         />
-    
-        <section
+
+        <Button
+          v-if="pet"
+          type="button"
+          label="Edit Listing"
+          icon="pi pi-pencil"
+          outlined
+          @click="goToEdit"
+        />
+      </div>
+
+      <article
+        v-if="pet"
+        class="pet-details-page__card"
+      >
+        <div class="pet-details-page__media">
+          <img
+            v-if="pet.imageUrl"
+            :src="pet.imageUrl"
+            :alt="pet.name"
+            class="pet-details-page__image"
+          >
+          <div
             v-else
-            class="pet-details-page__content"
-        >
-            <div class="pet-details-page__media">
-            <img
-                :src="pet.imageUrl"
-                :alt="`Image of ${pet.name}`"
-                class="pet-details-page__image"
+            class="pet-details-page__placeholder"
+          >
+            <i
+              class="pi pi-heart pet-details-page__placeholder-icon"
+              aria-hidden="true"
             />
-            </div>
-    
-            <div class="pet-details-page__info">
-            <h1 class="pet-details-page__name">{{ pet.name }}</h1>
-            <p class="pet-details-page__description">{{ pet.description }}</p>
-    
-            <ul class="pet-details-page__attributes">
-                <li><strong>Species:</strong> {{ SPECIES_LABELS[pet.species] }}</li>
-                <li><strong>Gender:</strong> {{ GENDER_LABELS[pet.gender] }}</li>
-                <li><strong>Size:</strong> {{ SIZE_LABELS[pet.size] }}</li>
-                <li><strong>Age:</strong> {{ formattedAge }}</li>
-                <li><strong>Status:</strong> {{ STATUS_LABELS[pet.status] }}</li>
-                <li><strong>Vaccinated:</strong> {{ pet.vaccinated ? 'Yes' : 'No' }}</li>
-                <li><strong>Date Added:</strong> {{ formattedCreatedDate }}</li>
-            </ul>
-    
-            <Button
-                type="button"
-                label="Edit Pet"
-                icon="pi pi-pencil"
-                @click="goToEdit"
-            />
-            </div>
-        </section>
+            <span>No photo provided</span>
+          </div>
         </div>
-    </main>
+
+        <div class="pet-details-page__content">
+          <div class="pet-details-page__header">
+            <div>
+              <span
+                class="pet-details-page__status"
+                :class="`pet-details-page__status--${pet.status}`"
+              >
+                {{ STATUS_LABELS[pet.status] }}
+              </span>
+              <h1 class="pet-details-page__title">
+                {{ pet.name }}
+              </h1>
+              <p class="pet-details-page__breed">
+                {{ SPECIES_LABELS[pet.species] }} ·
+                <RouterLink
+                  v-if="pet.breedId"
+                  :to="`/breeds/${pet.breedId}`"
+                  class="pet-details-page__breed-link"
+                >
+                  {{ pet.breedName }}
+                </RouterLink>
+                <span v-else>{{ pet.breedName }}</span>
+              </p>
+            </div>
+          </div>
+
+          <dl class="pet-details-page__specs">
+            <div class="pet-details-page__spec">
+              <dt>Age</dt>
+              <dd>{{ formattedAge }}</dd>
+            </div>
+            <div class="pet-details-page__spec">
+              <dt>Gender</dt>
+              <dd>{{ GENDER_LABELS[pet.gender] }}</dd>
+            </div>
+            <div class="pet-details-page__spec">
+              <dt>Size</dt>
+              <dd>{{ SIZE_LABELS[pet.size] }}</dd>
+            </div>
+            <div class="pet-details-page__spec">
+              <dt>Location</dt>
+              <dd>{{ pet.city }}</dd>
+            </div>
+            <div class="pet-details-page__spec">
+              <dt>Vaccinated</dt>
+              <dd>{{ pet.vaccinated ? 'Yes' : 'No' }}</dd>
+            </div>
+            <div class="pet-details-page__spec">
+              <dt>Listed on</dt>
+              <dd>{{ formattedCreatedDate }}</dd>
+            </div>
+          </dl>
+
+          <section class="pet-details-page__about">
+            <h2 class="pet-details-page__section-title">
+              About {{ pet.name }}
+            </h2>
+            <p class="pet-details-page__description">
+              {{ pet.description }}
+            </p>
+          </section>
+        </div>
+      </article>
+
+      <EmptyState
+        v-else
+        title="Pet listing not found"
+        description="This pet listing may have been removed or the link is invalid."
+        icon="pi-search"
+        action-label="Browse All Pets"
+        action-icon="pi pi-arrow-left"
+        @action="goBack"
+      />
+    </div>
+  </main>
 </template>
 
 <style lang="scss" scoped src="./PetDetailsPage.scss"></style>
