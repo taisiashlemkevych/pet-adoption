@@ -42,44 +42,88 @@ function resetFilter(): void {
 </script>
 
 <template>
-    <div class="pets-page">
-        <div class="pets-page__header">
-        <h1 class="pets-page__title">Pets</h1>
-        <Button label="Add Pet" icon="pi pi-plus" @click="goToCreate" />
+  <main class="pets-page">
+    <div class="pets-page__container">
+      <header class="pets-page__header">
+        <div class="pets-page__heading">
+          <h1 class="pets-page__title">
+            Pets for Adoption
+          </h1>
+          <p class="pets-page__subtitle">
+            Browse community pet listings or publish a new pet looking for a home.
+          </p>
         </div>
-    
-        <div class="pets-page__filters">
+
         <Button
+          type="button"
+          label="Add Pet"
+          icon="pi pi-plus"
+          @click="goToCreate"
+        />
+      </header>
+
+      <div
+        v-if="hasAnyPets"
+        class="pets-page__toolbar"
+      >
+        <div
+          class="pets-page__filters"
+          role="tablist"
+          aria-label="Filter pets by adoption status"
+        >
+          <button
             v-for="tab in statusTabs"
             :key="tab.value"
-            :label="tab.label"
-            :class="{ 'p-button-outlined': selectedStatus !== tab.value }"
+            type="button"
+            role="tab"
+            :aria-selected="selectedStatus === tab.value"
+            class="pets-page__filter-btn"
+            :class="{ 'pets-page__filter-btn--active': selectedStatus === tab.value }"
             @click="selectedStatus = tab.value"
-        />
-        <Button
-            v-if="selectedStatus !== 'all'"
-            label="Reset Filter"
-            icon="pi pi-times"
-            class="p-button-outlined p-button-danger"
-            @click="resetFilter"
-        />
+          >
+            {{ tab.label }}
+          </button>
         </div>
-    
-        <div v-if="hasAnyPets" class="pets-page__list">
+
+        <span class="pets-page__count">
+          Showing {{ filteredPets.length }} of {{ petStore.totalCount }}
+        </span>
+      </div>
+
+      <section
+        v-if="filteredPets.length > 0"
+        class="pets-page__grid"
+        aria-label="Pet listings"
+      >
         <PetCard
-            v-for="pet in filteredPets"
-            :key="pet.id"
-            :pet="pet"
-            @edit="goToEdit"
+          v-for="pet in filteredPets"
+          :key="pet.id"
+          :pet="pet"
+          @edit="goToEdit"
         />
-        </div>
-    
-        <EmptyState
+      </section>
+
+      <EmptyState
+        v-else-if="!hasAnyPets"
+        title="No pet listings yet"
+        description="There are no pets listed for adoption right now. Add the first listing to help a pet find a home."
+        icon="pi-heart"
+        action-label="Add First Pet"
+        action-icon="pi pi-plus"
+        @action="goToCreate"
+      />
+
+      <EmptyState
         v-else
-        title="No pets found."
-        description="You can add a new pet by clicking the button above."
-        />
+        title="No pets match this status"
+        description="Try switching the adoption status filter or create a new listing."
+        icon="pi-filter-slash"
+        action-label="Show All Pets"
+        action-icon="pi pi-refresh"
+        @action="resetFilter"
+      />
     </div>
+  </main>
 </template>
 
 <style lang="scss" scoped src="./PetsPage.scss"></style>
