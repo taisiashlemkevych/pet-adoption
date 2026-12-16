@@ -1,28 +1,45 @@
 .pet-details-page {
-  padding: 2rem 1rem 3rem;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 40px 32px 64px;
 
   &__container {
-    max-width: 960px;
-    margin: 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 20px;
   }
 
   &__top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 12px;
+
+    :deep(.p-button) {
+      border-radius: 10px;
+      color: #89664e;
+
+      &.p-button-outlined {
+        border-color: #e8e5e1;
+        background: #ffffff;
+      }
+
+      &:hover {
+        background: #f5f0e9;
+        border-color: #d6c8bb;
+        color: #89664e;
+      }
+    }
   }
 
   &__card {
     display: grid;
     grid-template-columns: minmax(280px, 380px) 1fr;
     background: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 16px;
+    border: 1px solid #e8e5e1;
+    border-radius: 20px;
     overflow: hidden;
+    box-shadow: 0 3px 12px rgb(0 0 0 / 5%);
 
     @media (max-width: 768px) {
       grid-template-columns: 1fr;
@@ -30,11 +47,12 @@
   }
 
   &__media {
-    min-height: 280px;
-    background: #f1f5f9;
+    min-height: 300px;
+    background: #f5f0e9;
   }
 
   &__image {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -43,70 +61,73 @@
   &__placeholder {
     width: 100%;
     height: 100%;
-    min-height: 280px;
+    min-height: 300px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    color: #64748b;
-    background: linear-gradient(135deg, #f8fafc 0%, #eef2f6 100%);
+    gap: 8px;
+    color: #a19a91;
+    background: #f5f0e9;
+    font-size: 14px;
   }
 
   &__placeholder-icon {
     font-size: 2.25rem;
-    color: #94a3b8;
+    color: #a17b60;
   }
 
   &__content {
-    padding: 1.75rem;
+    padding: 32px;
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 24px;
   }
 
   &__status {
     display: inline-block;
-    margin-bottom: 0.6rem;
-    padding: 0.3rem 0.75rem;
+    margin-bottom: 10px;
+    padding: 5px 14px;
     border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
 
     &--available {
-      background: #dcfce7;
-      color: #166534;
+      background: #e9f2e6;
+      color: #3f6b36;
     }
 
     &--pending {
-      background: #fef3c7;
-      color: #92400e;
+      background: #f8eedc;
+      color: #8f6024;
     }
 
     &--adopted {
-      background: #e2e8f0;
-      color: #334155;
+      background: #ede9e4;
+      color: #5c564f;
     }
   }
 
   &__title {
-    margin: 0 0 0.25rem;
-    font-size: 1.85rem;
+    margin: 0 0 6px;
+    font-size: 32px;
     font-weight: 700;
-    color: #1e293b;
+    color: #393632;
   }
 
   &__breed {
     margin: 0;
-    font-size: 1rem;
-    color: #64748b;
+    font-size: 16px;
+    color: #77716b;
   }
 
   &__breed-link {
-    color: #0f766e;
+    color: #a17b60;
     font-weight: 600;
 
     &:hover {
+      color: #89664e;
       text-decoration: underline;
     }
   }
@@ -115,48 +136,57 @@
     margin: 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.85rem;
+    gap: 12px;
   }
 
   &__spec {
-    padding: 0.75rem 0.9rem;
-    background: #f8fafc;
-    border: 1px solid #f1f5f9;
-    border-radius: 10px;
+    padding: 12px 14px;
+    background: #faf7f3;
+    border: 1px solid #ede8e1;
+    border-radius: 12px;
 
     dt {
-      font-size: 0.75rem;
+      font-size: 11px;
+      font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #64748b;
-      margin-bottom: 0.2rem;
+      letter-spacing: 0.8px;
+      color: #77716b;
+      margin-bottom: 4px;
     }
 
     dd {
       margin: 0;
-      font-size: 0.95rem;
+      font-size: 15px;
       font-weight: 600;
-      color: #1e293b;
+      color: #393632;
     }
   }
 
   &__about {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 8px;
   }
 
   &__section-title {
     margin: 0;
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: #1e293b;
+    font-size: 17px;
+    font-weight: 700;
+    color: #393632;
   }
 
   &__description {
     margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    color: #475569;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #514c46;
+  }
+
+  @media (max-width: 600px) {
+    padding: 24px 16px 48px;
+
+    &__content {
+      padding: 22px 20px;
+    }
   }
 }
