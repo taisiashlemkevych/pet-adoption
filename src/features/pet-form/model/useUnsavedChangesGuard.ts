@@ -12,6 +12,7 @@ export function useUnsavedChangesGuard(
     return window.confirm(message)
   })
 
+  
   function handleBeforeUnload(event: BeforeUnloadEvent): void {
     if (!isDirty.value) {
       return
