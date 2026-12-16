@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import Button from 'primevue/button'
 import {
   ApplicationCard,
@@ -9,6 +9,7 @@ import {
 } from '../../../entities/adoption-application'
 import { usePetStore } from '../../../entities/pet'
 import {
+  AdoptionApplicationForm,
   createDefaultApplicationFormValues,
   type ApplicationFormValues,
 } from '../../../features/submit-application'
@@ -17,6 +18,7 @@ import { EmptyState } from '../../../shared/ui'
 type StatusFilter = 'all' | ApplicationStatus
 
 const route = useRoute()
+const router = useRouter()
 const applicationStore = useAdoptionApplicationStore()
 const petStore = usePetStore()
 
@@ -87,60 +89,132 @@ function resetFilter(): void {
   selectedStatus.value = 'all'
 }
 
-
+function goToPets(): void {
+  router.push('/pets')
+}
 </script>
 
 <template>
-    <section class="applications-page">
-        <header class="applications-page__header">
-        <h1 class="applications-page__title">Adoption Applications</h1>
+  <main class="applications-page">
+    <div class="applications-page__container">
+      <header class="applications-page__header">
+        <div class="applications-page__heading">
+          <span class="applications-page__eyebrow">Adoption Workflow</span>
+          <h1 class="applications-page__title">
+            Adoption Applications
+          </h1>
+          <p class="applications-page__subtitle">
+            Submit an adoption request for an available pet and track review statuses.
+          </p>
+        </div>
+
         <Button
-            v-if="hasAvailablePets"
-            label="Submit New Application"
-            icon="pi pi-plus"
-            class="applications-page__submit-button"
-            @click="toggleForm"
+          v-if="hasAvailablePets"
+          type="button"
+          :label="isFormVisible ? 'Hide Form' : 'New Application'"
+          :icon="isFormVisible ? 'pi pi-times' : 'pi pi-plus'"
+          @click="toggleForm"
         />
-        </header>
-    
-        <div v-if="hasAnyApplications" class="applications-page__filter">
-        <span class="applications-page__filter-label">Filter by Status:</span>
-        <div class="applications-page__filter-tabs">
-            <button
+      </header>
+
+      <section
+        v-if="isFormVisible && hasAvailablePets"
+        class="applications-page__form-card"
+        aria-label="New adoption application form"
+      >
+        <h2 class="applications-page__form-title">
+          Submit Adoption Request
+        </h2>
+        <AdoptionApplicationForm v-model="formValues" />
+      </section>
+
+      <div
+        v-if="hasAnyApplications"
+        class="applications-page__toolbar"
+      >
+        <div
+          class="applications-page__filters"
+          role="tablist"
+          aria-label="Filter applications by status"
+        >
+          <button
             v-for="tab in statusTabs"
             :key="tab.value"
-            :class="{ 'applications-page__filter-tab--active': selectedStatus === tab.value }"
+            type="button"
+            role="tab"
+            :aria-selected="selectedStatus === tab.value"
+            class="applications-page__filter-btn"
+            :class="{ 'applications-page__filter-btn--active': selectedStatus === tab.value }"
             @click="selectedStatus = tab.value"
-            >
+          >
             {{ tab.label }}
-            </button>
+          </button>
         </div>
-        </div>
-    
-        <div v-if="filteredApplications.length > 0" class="applications-page__list">
+
+        <span class="applications-page__count">
+          Showing {{ filteredApplications.length }} of {{ applicationStore.totalCount }}
+        </span>
+      </div>
+
+      <section
+        v-if="filteredApplications.length > 0"
+        class="applications-page__list"
+        aria-label="Submitted adoption applications"
+      >
         <ApplicationCard
-            v-for="application in filteredApplications"
-            :key="application.id"
-            :application="application"
-            :petName="getPetDisplay(application.petId).name"
-            :petBreed="getPetDisplay(application.petId).breed"
-            :petExists="getPetDisplay(application.petId).exists"
-            @approve="handleApprove(application.id, application.petId)"
-            @reject="handleReject(application.id, application.petId)"
-        />
-        </div>
-    
-        <EmptyState
+          v-for="application in filteredApplications"
+          :key="application.id"
+          :application="application"
+          :pet-name="getPetDisplay(application.petId).name"
+          :pet-breed="getPetDisplay(application.petId).breed"
+          :pet-exists="getPetDisplay(application.petId).exists"
+        >
+          <template
+            v-if="application.status === 'pending'"
+            #actions
+          >
+            <Button
+              type="button"
+              label="Reject"
+              icon="pi pi-times"
+              severity="danger"
+              outlined
+              size="small"
+              @click="handleReject(application.id, application.petId)"
+            />
+            <Button
+              type="button"
+              label="Approve Adoption"
+              icon="pi pi-check"
+              size="small"
+              class="applications-page__approve-btn"
+              @click="handleApprove(application.id, application.petId)"
+            />
+          </template>
+        </ApplicationCard>
+      </section>
+
+      <EmptyState
+        v-else-if="!hasAnyApplications"
+        title="No adoption applications yet"
+        description="Browse available pets and submit an adoption application to give a pet a loving home."
+        icon="pi-file-edit"
+        :action-label="hasAvailablePets ? 'Start Application' : 'Browse Pets'"
+        :action-icon="hasAvailablePets ? 'pi pi-plus' : 'pi pi-arrow-right'"
+        @action="hasAvailablePets ? toggleForm() : goToPets()"
+      />
+
+      <EmptyState
         v-else
-        title="No Applications Found"
-        description="
-            There are no adoption applications matching the selected filter.
-            You can submit a new application or reset the filter to view all applications.
-        "
-        buttonLabel="Reset Filter"
-        @buttonClick="resetFilter"
-        />
-    </section>
+        title="No applications match this status"
+        description="Try selecting another status tab to see submitted adoption requests."
+        icon="pi-filter-slash"
+        action-label="Show All Applications"
+        action-icon="pi pi-refresh"
+        @action="resetFilter"
+      />
+    </div>
+  </main>
 </template>
 
 <style lang="scss" scoped src="./ApplicationsPage.scss"></style>
