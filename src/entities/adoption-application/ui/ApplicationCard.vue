@@ -43,19 +43,78 @@ const formattedDate = computed(() =>
 )
 </script>
 
-<template>  
-    
-  <div class="application-card">
-    <div class="application-card__header">
-      <h3 class="application-card__pet-name">{{ props.petName }}</h3>
-      <span class="application-card__status">{{ statusLabel }}</span>
-    </div>
-    <div class="application-card__details">
-      <p v-if="props.petBreed" class="application-card__breed">Breed: {{ props.petBreed }}</p>
-      <p class="application-card__housing">Housing: {{ housingLabel }}</p>
-      <p class="application-card__date">Submitted on: {{ formattedDate }}</p>
-    </div>
-  </div>
+<template>
+  <article class="application-card">
+    <header class="application-card__header">
+      <div class="application-card__pet">
+        <span class="application-card__eyebrow">Pet</span>
+        <RouterLink
+          v-if="petExists"
+          :to="`/pets/${application.petId}`"
+          class="application-card__pet-link"
+        >
+          {{ petName }}
+        </RouterLink>
+        <span
+          v-else
+          class="application-card__pet-name"
+        >
+          {{ petName }}
+        </span>
+        <span
+          v-if="petBreed"
+          class="application-card__breed"
+        >
+          · {{ petBreed }}
+        </span>
+      </div>
+
+      <span
+        class="application-card__status"
+        :class="`application-card__status--${application.status}`"
+      >
+        {{ statusLabel }}
+      </span>
+    </header>
+
+    <dl class="application-card__details">
+      <div class="application-card__detail">
+        <dt>Applicant</dt>
+        <dd>{{ application.applicantName }}</dd>
+      </div>
+      <div class="application-card__detail">
+        <dt>Email</dt>
+        <dd>{{ application.applicantEmail }}</dd>
+      </div>
+      <div class="application-card__detail">
+        <dt>Phone</dt>
+        <dd>{{ application.applicantPhone }}</dd>
+      </div>
+      <div class="application-card__detail">
+        <dt>Housing</dt>
+        <dd>{{ housingLabel }}</dd>
+      </div>
+      <div class="application-card__detail">
+        <dt>Other Pets</dt>
+        <dd>{{ application.hasOtherPets ? 'Yes' : 'No' }}</dd>
+      </div>
+      <div class="application-card__detail">
+        <dt>Submitted</dt>
+        <dd>{{ formattedDate }}</dd>
+      </div>
+    </dl>
+
+    <p class="application-card__message">
+      {{ application.message }}
+    </p>
+
+    <footer
+      v-if="$slots.actions"
+      class="application-card__actions"
+    >
+      <slot name="actions" />
+    </footer>
+  </article>
 </template>
 
 <style lang="scss" scoped src="./ApplicationCard.scss"></style>
