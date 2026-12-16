@@ -348,12 +348,6 @@ onMounted(() => {
         <p class="catalog__subtitle">
           Find your new best friend. Every pet deserves a loving home.
         </p>
-        <Button
-          label="Explore breeds"
-          icon="pi pi-arrow-down"
-          icon-pos="right"
-          class="catalog__button"
-        />
       </div>
     </section>
 

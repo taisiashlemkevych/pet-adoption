@@ -11,6 +11,7 @@ import {
   type PetFormValues,
 } from '../../../features/pet-form'
 import { EmptyState } from '../../../shared/ui'
+import Dialog from 'primevue/dialog'
 
 const route = useRoute()
 const router = useRouter()
@@ -23,6 +24,7 @@ const existingPet = computed(() => (petId.value ? petStore.getPetById(petId.valu
 const formValues = ref<PetFormValues>(createDefaultPetFormValues())
 const isDirty = ref(false)
 const isSubmitting = ref(false)
+const isDeleteDialogVisible = ref(false)
 
 useUnsavedChangesGuard(isDirty)
 
@@ -93,15 +95,16 @@ function handleCancel(): void {
 }
 
 function handleDelete(): void {
+  isDeleteDialogVisible.value = true
+}
+
+function confirmDelete(): void {
   if (!petId.value) {
-    return
-  }
-  const confirmed = window.confirm('Are you sure you want to delete this pet listing?')
-  if (!confirmed) {
     return
   }
 
   petStore.deletePet(petId.value)
+  isDeleteDialogVisible.value = false
   isDirty.value = false
   router.push('/pets')
 }
@@ -172,6 +175,37 @@ function goToPets(): void {
         @action="goToPets"
       />
     </div>
+    <Dialog
+      v-model:visible="isDeleteDialogVisible"
+      modal
+      :draggable="false"
+      :closable="true"
+      :style="{ width: '420px', maxWidth: 'calc(100vw - 32px)' }"
+      header="Delete pet listing?"
+      :pt="{ root: { class: 'pet-delete-dialog' } }"
+    >
+      <p class="pet-delete-dialog__description">
+        Are you sure you want to delete
+        <strong>{{ existingPet?.name }}</strong>?
+        This action cannot be undone.
+      </p>
+
+      <div class="pet-delete-dialog__actions">
+        <Button
+          label="Cancel"
+          severity="secondary"
+          outlined
+          @click="isDeleteDialogVisible = false"
+        />
+
+        <Button
+          label="Delete"
+          severity="danger"
+          icon="pi pi-trash"
+          @click="confirmDelete"
+        />
+      </div>
+    </Dialog>
   </main>
 </template>
 

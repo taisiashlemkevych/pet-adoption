@@ -20,8 +20,9 @@
       border-radius: 10px;
 
       &:hover {
-        background: #f5f0e9;
-        color: #89664e;
+        background: #f5f0e9 !important;
+        color: #89664e !important;
+        border-color: #d6c8bb;
       }
     }
   }
@@ -60,5 +61,53 @@
     &__header {
       padding: 24px 20px;
     }
+  }
+}
+
+:global(.pet-delete-dialog.p-dialog) {
+  border: 1px solid #e9ddd3 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  background: #faf7f3 !important;
+  color: #51443b;
+}
+
+:global(.pet-delete-dialog .p-dialog-header),
+:global(.pet-delete-dialog .p-dialog-content) {
+  background: #faf7f3 !important;
+  color: #51443b;
+}
+
+:global(.pet-delete-dialog__description) {
+  margin: 0;
+  color: #8a7b70;
+  font-size: 14px;
+  line-height: 1.5;
+
+  strong {
+    color: #51443b;
+  }
+}
+
+:global(.pet-delete-dialog__actions) {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+:global(.pet-delete-dialog .p-dialog-close-button) {
+  color: #8a7b70 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+
+  &:hover,
+  &:focus,
+  &:focus-visible {
+    color: #8a7b70 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
   }
 }
