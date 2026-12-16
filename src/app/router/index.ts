@@ -28,11 +28,29 @@ const router = createRouter({
         ),
     },
     {
+      path: '/pets/new',
+      name: 'pet-create',
+      meta: { warnUnsavedChanges: true },
+      component: () =>
+        import('../../pages/pet-form').then(
+          (module) => module.PetFormPage,
+        ),
+    },
+    {
       path: '/pets/:id',
       name: 'pet-details',
       component: () =>
         import('../../pages/pet-details').then(
           (module) => module.PetDetailsPage,
+        ),
+    },
+    {
+      path: '/pets/:id/edit',
+      name: 'pet-edit',
+      meta: { warnUnsavedChanges: true },
+      component: () =>
+        import('../../pages/pet-form').then(
+          (module) => module.PetFormPage,
         ),
     },
     {
