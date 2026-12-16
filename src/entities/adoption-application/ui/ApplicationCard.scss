@@ -1,0 +1,132 @@
+.application-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e8e5e1;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgb(0 0 0 / 5%);
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #f0ece6;
+  }
+
+  &__pet {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  &__eyebrow {
+    color: #a17b60;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  &__pet-link {
+    font-size: 19px;
+    font-weight: 700;
+    color: #393632;
+    transition: color 0.15s ease;
+
+    &:hover {
+      color: #a17b60;
+      text-decoration: underline;
+    }
+  }
+
+  &__pet-name {
+    font-size: 19px;
+    font-weight: 700;
+    color: #77716b;
+  }
+
+  &__breed {
+    font-size: 14px;
+    color: #77716b;
+  }
+
+  &__status {
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+
+    &--pending {
+      background: #f8eedc;
+      color: #8f6024;
+    }
+
+    &--approved {
+      background: #e9f2e6;
+      color: #3f6b36;
+    }
+
+    &--rejected {
+      background: #fdf4f3;
+      color: #b45d52;
+    }
+  }
+
+  &__details {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+  }
+
+  &__detail {
+    padding: 10px 12px;
+    background: #faf7f3;
+    border: 1px solid #ede8e1;
+    border-radius: 10px;
+
+    dt {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #77716b;
+      margin-bottom: 3px;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #393632;
+      word-break: break-word;
+    }
+  }
+
+  &__message {
+    margin: 0;
+    padding: 14px 16px;
+    background: #f8f6f2;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #514c46;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #f0ece6;
+  }
+}

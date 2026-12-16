@@ -69,6 +69,15 @@ const router = createRouter({
           (module) => module.NotFoundPage,
         ),
     },
+    {
+      path: '/applications',
+      name: 'applications',
+      component: () =>
+        import('../../pages/applications').then(
+          (module) => module.ApplicationsPage,
+        ),
+    },
+
   ],
 })
 

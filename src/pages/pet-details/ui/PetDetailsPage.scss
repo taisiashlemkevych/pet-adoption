@@ -189,4 +189,50 @@
       padding: 22px 20px;
     }
   }
+
+    &__cta {
+    padding-top: 8px;
+
+    :deep(.p-button) {
+      border: none;
+      border-radius: 10px;
+      background: #a17b60;
+      padding: 12px 22px;
+      color: #ffffff;
+
+      &:hover {
+        background: #89664e;
+      }
+    }
+  }
+
+  &__notice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #f8eedc;
+    color: #8f6024;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  &__application {
+    padding: 28px 32px;
+    background: #ffffff;
+    border: 1px solid #e8e5e1;
+    border-radius: 20px;
+    box-shadow: 0 3px 12px rgb(0 0 0 / 5%);
+  }
+
+  &__application-title {
+    margin: 0 0 20px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #393632;
+  }
+
 }
