@@ -1,7 +1,9 @@
 <script setup lang="ts">
+import { useAdoptionApplicationStore } from '../../../entities/adoption-application'
 import { useFavoritesStore } from '../../../entities/breed'
 
 const favoritesStore = useFavoritesStore()
+const applicationStore = useAdoptionApplicationStore()
 </script>
 
 <template>
@@ -36,6 +38,20 @@ const favoritesStore = useFavoritesStore()
           active-class="app-header__link--active"
         >
           Pets
+        </RouterLink>
+
+        <RouterLink
+          to="/applications"
+          class="app-header__link"
+          active-class="app-header__link--active"
+        >
+          <span>Applications</span>
+          <span
+            v-if="applicationStore.pendingCount > 0"
+            class="app-header__badge"
+          >
+            {{ applicationStore.pendingCount }}
+          </span>
         </RouterLink>
 
         <RouterLink
