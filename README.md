@@ -14,7 +14,7 @@ The project was developed by three team members.
 
 ## Deployment
 
-**Live application:** 
+**Live application:** https://pet-adoption-one-chi.vercel.app
 
 ## Technology Stack
 
