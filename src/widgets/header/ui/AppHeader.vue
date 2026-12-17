@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useAdoptionApplicationStore } from '../../../entities/adoption-application'
 import { useFavoritesStore } from '../../../entities/breed'
+import { ThemeToggle } from '../../../shared/ui'
 
 const favoritesStore = useFavoritesStore()
 const applicationStore = useAdoptionApplicationStore()
@@ -20,54 +21,58 @@ const applicationStore = useAdoptionApplicationStore()
         <span>Pet Adoption</span>
       </RouterLink>
 
-      <nav
-        class="app-header__nav"
-        aria-label="Main navigation"
-      >
-        <RouterLink
-          to="/"
-          class="app-header__link"
-          exact-active-class="app-header__link--active"
+      <div class="app-header__controls">
+        <nav
+          class="app-header__nav"
+          aria-label="Main navigation"
         >
-          Catalog
-        </RouterLink>
-
-        <RouterLink
-          to="/pets"
-          class="app-header__link"
-          active-class="app-header__link--active"
-        >
-          Pets
-        </RouterLink>
-
-        <RouterLink
-          to="/applications"
-          class="app-header__link"
-          active-class="app-header__link--active"
-        >
-          <span>Applications</span>
-          <span
-            v-if="applicationStore.pendingCount > 0"
-            class="app-header__badge"
+          <RouterLink
+            to="/"
+            class="app-header__link"
+            exact-active-class="app-header__link--active"
           >
-            {{ applicationStore.pendingCount }}
-          </span>
-        </RouterLink>
+            Catalog
+          </RouterLink>
 
-        <RouterLink
-          to="/favorites"
-          class="app-header__link"
-          active-class="app-header__link--active"
-        >
-          <span>Favorites</span>
-          <span
-            v-if="favoritesStore.favoritesCount > 0"
-            class="app-header__badge"
+          <RouterLink
+            to="/pets"
+            class="app-header__link"
+            active-class="app-header__link--active"
           >
-            {{ favoritesStore.favoritesCount }}
-          </span>
-        </RouterLink>
-      </nav>
+            Pets
+          </RouterLink>
+
+          <RouterLink
+            to="/applications"
+            class="app-header__link"
+            active-class="app-header__link--active"
+          >
+            <span>Applications</span>
+            <span
+              v-if="applicationStore.pendingCount > 0"
+              class="app-header__badge"
+            >
+              {{ applicationStore.pendingCount }}
+            </span>
+          </RouterLink>
+
+          <RouterLink
+            to="/favorites"
+            class="app-header__link"
+            active-class="app-header__link--active"
+          >
+            <span>Favorites</span>
+            <span
+              v-if="favoritesStore.favoritesCount > 0"
+              class="app-header__badge"
+            >
+              {{ favoritesStore.favoritesCount }}
+            </span>
+          </RouterLink>
+        </nav>
+
+        <ThemeToggle />
+      </div>
     </div>
   </header>
 </template>

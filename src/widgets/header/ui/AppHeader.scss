@@ -2,9 +2,12 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid #e8e5e1;
-  background-color: rgb(251 249 246 / 94%);
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--surface-header);
   backdrop-filter: blur(8px);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease;
 
   &__container {
     display: flex;
@@ -13,27 +16,33 @@
     gap: 16px;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 14px 24px;
+    padding: 14px 32px;
   }
 
   &__brand {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    color: #393632;
+    color: var(--text-primary);
     font-size: 18px;
     font-weight: 700;
     text-decoration: none;
     transition: color 0.2s ease;
 
     &:hover {
-      color: #a17b60;
+      color: var(--accent);
     }
   }
 
   &__brand-icon {
-    color: #a17b60;
+    color: var(--accent);
     font-size: 18px;
+  }
+
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
 
   &__nav {
@@ -49,7 +58,7 @@
     padding: 8px 16px;
     border: 1px solid transparent;
     border-radius: 999px;
-    color: #514c46;
+    color: var(--text-secondary);
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
@@ -59,15 +68,15 @@
       color 0.2s ease;
 
     &:hover {
-      border-color: #e8e5e1;
-      background-color: #fff;
-      color: #393632;
+      border-color: var(--border-color);
+      background-color: var(--surface-card);
+      color: var(--text-primary);
     }
 
     &--active {
-      border-color: #e3d6c8;
-      background-color: #f5f0e9;
-      color: #6b5848;
+      border-color: var(--accent-border);
+      background-color: var(--accent-soft);
+      color: var(--accent-soft-text);
     }
   }
 
@@ -84,5 +93,23 @@
     font-size: 12px;
     font-weight: 700;
     line-height: 1;
+  }
+}
+
+@media (max-width: 720px) {
+  .app-header {
+    &__container {
+      flex-wrap: wrap;
+      padding: 12px 16px;
+    }
+
+    &__controls {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    &__nav {
+      flex-wrap: wrap;
+    }
   }
 }

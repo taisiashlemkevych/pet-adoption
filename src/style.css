@@ -1,11 +1,73 @@
 :root {
+  --bg-page: #fbf9f6;
+  --surface-card: #ffffff;
+  --surface-muted: #f5f0e9;
+  --surface-subtle: #faf7f3;
+  --surface-header: rgb(251 249 246 / 94%);
+  --border-color: #e8e5e1;
+  --border-subtle: #f0ece6;
+  --accent: #a17b60;
+  --accent-hover: #89664e;
+  --accent-border: #d6c8bb;
+  --accent-soft: #f5f0e9;
+  --accent-soft-text: #6b5848;
+  --text-primary: #393632;
+  --text-secondary: #514c46;
+  --text-muted: #77716b;
+  --text-placeholder: #a19a91;
+  --badge-success-bg: #e9f2e6;
+  --badge-success-text: #2f6b43;
+  --badge-warning-bg: #f8eedc;
+  --badge-warning-text: #8f6024;
+  --badge-danger-bg: #fdf4f3;
+  --badge-danger-text: #b45d52;
+  --badge-danger-border: #e5c3be;
+  --badge-neutral-bg: #ede9e4;
+  --badge-neutral-text: #5c564f;
+  --shadow-card: 0 3px 12px rgb(0 0 0 / 5%);
+  --shadow-card-hover: 0 8px 20px rgb(0 0 0 / 9%);
+
   font-family: Inter, Arial, sans-serif;
-  color: #454545;
-  background: #f8f8f7;
+  color: var(--text-primary);
+  background: var(--bg-page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+[data-theme='dark'] {
+  --bg-page: #141312;
+  --surface-card: #1d1b19;
+  --surface-muted: #262320;
+  --surface-subtle: #221f1c;
+  --surface-header: rgb(20 19 18 / 92%);
+  --border-color: #322e2a;
+  --border-subtle: #2a2623;
+  --accent: #c99b78;
+  --accent-hover: #d8ae8d;
+  --accent-border: #4d4137;
+  --accent-soft: #2c2621;
+  --accent-soft-text: #e3c8b2;
+  --text-primary: #f2ede7;
+  --text-secondary: #cdc5bc;
+  --text-muted: #9c9389;
+  --text-placeholder: #736b62;
+  --badge-success-bg: #1e3325;
+  --badge-success-text: #7fd19a;
+  --badge-warning-bg: #362a19;
+  --badge-warning-text: #f0be73;
+  --badge-danger-bg: #36201e;
+  --badge-danger-text: #f08e84;
+  --badge-danger-border: #5c332f;
+  --badge-neutral-bg: #2a2724;
+  --badge-neutral-text: #b8afa6;
+  --shadow-card: 0 4px 16px rgb(0 0 0 / 32%);
+  --shadow-card-hover: 0 10px 26px rgb(0 0 0 / 48%);
+}
+
+html {
+  overflow-y: scroll;
 }
 
 * {
@@ -16,7 +78,11 @@ body {
   min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  background: #f8f8f7;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 button,

@@ -16,13 +16,13 @@
     gap: 12px;
 
     :deep(.p-button-secondary) {
-      color: #89664e;
+      color: var(--accent);
       border-radius: 10px;
 
       &:hover {
-        background: #f5f0e9 !important;
-        color: #89664e !important;
-        border-color: #d6c8bb;
+        background: var(--surface-muted) !important;
+        color: var(--accent) !important;
+        border-color: var(--accent-border);
       }
     }
   }
@@ -30,11 +30,11 @@
   &__header {
     padding: 32px 36px;
     border-radius: 20px;
-    background: #f5f0e9;
+    background: var(--surface-muted);
   }
 
   &__eyebrow {
-    color: #a17b60;
+    color: var(--accent);
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -43,14 +43,14 @@
 
   &__title {
     margin: 8px 0;
-    color: #393632;
+    color: var(--text-primary);
     font-size: clamp(26px, 4vw, 36px);
     font-weight: 700;
   }
 
   &__subtitle {
     margin: 0;
-    color: #77716b;
+    color: var(--text-muted);
     font-size: 15px;
     line-height: 1.6;
   }
@@ -65,27 +65,27 @@
 }
 
 :global(.pet-delete-dialog.p-dialog) {
-  border: 1px solid #e9ddd3 !important;
+  border: 1px solid var(--border-color) !important;
   border-radius: 12px !important;
   overflow: hidden;
-  background: #faf7f3 !important;
-  color: #51443b;
+  background: var(--surface-card) !important;
+  color: var(--text-primary);
 }
 
 :global(.pet-delete-dialog .p-dialog-header),
 :global(.pet-delete-dialog .p-dialog-content) {
-  background: #faf7f3 !important;
-  color: #51443b;
+  background: var(--surface-card) !important;
+  color: var(--text-primary);
 }
 
 :global(.pet-delete-dialog__description) {
   margin: 0;
-  color: #8a7b70;
+  color: var(--text-muted);
   font-size: 14px;
   line-height: 1.5;
 
   strong {
-    color: #51443b;
+    color: var(--text-primary);
   }
 }
 
@@ -97,7 +97,7 @@
 }
 
 :global(.pet-delete-dialog .p-dialog-close-button) {
-  color: #8a7b70 !important;
+  color: var(--text-muted) !important;
   background: transparent !important;
   box-shadow: none !important;
   outline: none !important;
@@ -105,7 +105,7 @@
   &:hover,
   &:focus,
   &:focus-visible {
-    color: #8a7b70 !important;
+    color: var(--text-primary) !important;
     background: transparent !important;
     box-shadow: none !important;
     outline: none !important;
