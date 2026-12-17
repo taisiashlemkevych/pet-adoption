@@ -16,6 +16,9 @@ The project was developed by three team members.
 
 **Live application:** https://pet-adoption-one-chi.vercel.app
 
+##Project
+https://github.com/users/taisiashlemkevych/projects/1
+
 ## Technology Stack
 
 - **Vue 3** — Composition API and `<script setup>`
