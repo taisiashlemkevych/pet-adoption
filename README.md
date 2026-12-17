@@ -16,7 +16,7 @@ The project was developed by three team members.
 
 **Live application:** https://pet-adoption-one-chi.vercel.app
 
-##Project
+## Project Board
 https://github.com/users/taisiashlemkevych/projects/1
 
 ## Technology Stack
