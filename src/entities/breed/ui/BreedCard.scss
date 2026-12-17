@@ -1,134 +1,137 @@
 .breed-card {
-    &__image-wrapper {
-        position: relative;
-        width: 100%;
-        height: 280px;
-        overflow: hidden;
-        background-color: #f5f0e9;
-    }
-
-    &__action {
-        position: absolute;
-        top: 12px;
-        right: 12px;
-        z-index: 2;
-    }
-
-    &__image {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center 30%;
-    }
-
-    &__image-placeholder {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        height: 100%;
-        color: #a19a91;
-        font-size: 14px;
-    }
-
-    height: 100%;
+  &__image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 280px;
     overflow: hidden;
-    border: 1px solid #e8e5e1;
-    border-radius: 16px;
-    background-color: #fff;
-    color: #393632;
-    cursor: pointer;
-    box-shadow: 0 3px 12px rgb(0 0 0 / 5%);
-    transition: transform 0.2s ease,
-    box-shadow 0.2s ease;
+    background-color: var(--surface-muted);
+  }
 
-    &:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 20px rgb(0 0 0 / 9%);
-    }
+  &__action {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+  }
 
-    &:focus-visible {
-        outline: 2px solid #a17b60;
-        outline-offset: 2px;
+  &__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+
+  &__image-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--text-placeholder);
+    font-size: 14px;
+  }
+
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  :deep(.p-card-body) {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px;
+  }
+
+  :deep(.p-card-title) {
+    margin-bottom: 12px;
+  }
+
+  :deep(.p-card-content) {
+    display: flex;
+    flex: 1;
+    padding: 0;
+  }
+
+  &--compact {
+    .breed-card__image-wrapper {
+      height: 220px;
     }
 
     :deep(.p-card-body) {
-        display: flex;
-        flex-direction: column;
-        height: 100%;
-        padding: 24px;
+      padding: 18px 20px;
     }
 
     :deep(.p-card-title) {
-        margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    :deep(.p-card-content) {
-        display: flex;
-        flex: 1;
-        padding: 0;
+    .breed-card__title {
+      font-size: 19px;
     }
 
-    &--compact {
-        .breed-card__image-wrapper {
-            height: 220px;
-        }
-
-        :deep(.p-card-body) {
-            padding: 18px 20px;
-        }
-
-        :deep(.p-card-title) {
-            margin-bottom: 10px;
-        }
-
-        .breed-card__title {
-            font-size: 19px;
-        }
-
-        .breed-card__details {
-            gap: 8px;
-            margin-top: 0;
-        }
+    .breed-card__details {
+      gap: 8px;
+      margin-top: 0;
     }
+  }
 
-    &__title {
-        margin: 0;
-        color: #393632;
-        font-size: 21px;
-        font-weight: 700;
-    }
+  &__title {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 21px;
+    font-weight: 700;
+  }
 
-    &__content {
-        display: flex;
-        flex: 1;
-        flex-direction: column;
-    }
+  &__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
 
-    &__description {
-        margin: 0 0 20px;
-        color: #77716b;
-        font-size: 14px;
-        line-height: 1.6;
-    }
+  &__description {
+    margin: 0 0 20px;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
 
-    &__details {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        margin-top: auto;
-    }
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: auto;
+  }
 
-    &__detail {
-        margin: 0;
-        color: #514c46;
-        font-size: 14px;
-        line-height: 1.5;
-    }
+  &__detail {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.5;
+  }
 
-    &__label {
-        color: #393632;
-        font-weight: 600;
-    }
+  &__label {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
 }

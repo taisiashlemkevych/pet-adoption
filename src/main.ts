@@ -7,14 +7,20 @@ import './style.css'
 
 import App from './App.vue'
 import router from './app/router'
+import { useThemeStore } from './shared/model/themeStore'
 
 const app = createApp(App)
+const pinia = createPinia()
 
-app.use(createPinia())
+app.use(pinia)
+useThemeStore(pinia)
 app.use(router)
 app.use(PrimeVue, {
   theme: {
     preset: Aura,
+    options: {
+      darkModeSelector: '[data-theme="dark"]',
+    },
   },
 })
 

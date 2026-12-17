@@ -3,10 +3,10 @@
   flex-direction: column;
   gap: 16px;
   padding: 24px;
-  background: #ffffff;
-  border: 1px solid #e8e5e1;
+  background: var(--surface-card);
+  border: 1px solid var(--border-color);
   border-radius: 16px;
-  box-shadow: 0 3px 12px rgb(0 0 0 / 5%);
+  box-shadow: var(--shadow-card);
 
   &__header {
     display: flex;
@@ -15,7 +15,7 @@
     justify-content: space-between;
     gap: 12px;
     padding-bottom: 14px;
-    border-bottom: 1px solid #f0ece6;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   &__pet {
@@ -26,7 +26,7 @@
   }
 
   &__eyebrow {
-    color: #a17b60;
+    color: var(--accent);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -36,11 +36,11 @@
   &__pet-link {
     font-size: 19px;
     font-weight: 700;
-    color: #393632;
+    color: var(--text-primary);
     transition: color 0.15s ease;
 
     &:hover {
-      color: #a17b60;
+      color: var(--accent);
       text-decoration: underline;
     }
   }
@@ -48,12 +48,12 @@
   &__pet-name {
     font-size: 19px;
     font-weight: 700;
-    color: #77716b;
+    color: var(--text-muted);
   }
 
   &__breed {
     font-size: 14px;
-    color: #77716b;
+    color: var(--text-muted);
   }
 
   &__status {
@@ -64,18 +64,18 @@
     letter-spacing: 0.4px;
 
     &--pending {
-      background: #f8eedc;
-      color: #8f6024;
+      background: var(--badge-warning-bg);
+      color: var(--badge-warning-text);
     }
 
     &--approved {
-      background: #e9f2e6;
-      color: #3f6b36;
+      background: var(--badge-success-bg);
+      color: var(--badge-success-text);
     }
 
     &--rejected {
-      background: #fdf4f3;
-      color: #b45d52;
+      background: var(--badge-danger-bg);
+      color: var(--badge-danger-text);
     }
   }
 
@@ -88,8 +88,8 @@
 
   &__detail {
     padding: 10px 12px;
-    background: #faf7f3;
-    border: 1px solid #ede8e1;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border-color);
     border-radius: 10px;
 
     dt {
@@ -97,7 +97,7 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      color: #77716b;
+      color: var(--text-muted);
       margin-bottom: 3px;
     }
 
@@ -105,7 +105,7 @@
       margin: 0;
       font-size: 14px;
       font-weight: 600;
-      color: #393632;
+      color: var(--text-primary);
       word-break: break-word;
     }
   }
@@ -113,11 +113,11 @@
   &__message {
     margin: 0;
     padding: 14px 16px;
-    background: #f8f6f2;
+    background: var(--surface-subtle);
     border-radius: 12px;
     font-size: 14px;
     line-height: 1.6;
-    color: #514c46;
+    color: var(--text-secondary);
   }
 
   &__actions {
@@ -127,6 +127,6 @@
     justify-content: flex-end;
     gap: 10px;
     padding-top: 12px;
-    border-top: 1px solid #f0ece6;
+    border-top: 1px solid var(--border-subtle);
   }
 }
